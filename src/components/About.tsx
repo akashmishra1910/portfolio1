@@ -4,9 +4,9 @@ import { EASE, SectionHeading, Tilt } from './fx';
 
 export default function About() {
   const facts = [
-    { k: 'Now', v: 'B.Tech, AI & ML', s: `${education[0].school} · ${education[0].score}` },
-    { k: 'Training', v: `${experience[0].role}, ${experience[0].company}`, s: experience[0].period },
-    { k: 'Primary language', v: 'Java', s: 'with Python, C, C++' },
+    { k: 'Education', v: 'B.Tech, CSE (AI & ML)', s: `${education[0].school} · ${education[0].score}` },
+    { k: 'Internship', v: experience[0].role, s: `${experience[0].company} · ${experience[0].period}` },
+    { k: 'Core Stack', v: 'Next.js · Python · AI', s: 'Java, PostgreSQL, LangChain, MediaPipe' },
     { k: 'Based in', v: profile.location, s: 'India' },
   ];
 
@@ -16,49 +16,47 @@ export default function About() {
       <div className="gutter grid items-center gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16">
         <motion.div
           className="mx-auto w-full max-w-md lg:max-w-none"
-          initial={{ opacity: 0, scale: 0.88, filter: 'blur(12px)' }}
+          initial={{ opacity: 0, scale: 0.92, filter: 'blur(10px)' }}
           whileInView={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
           viewport={{ once: true, margin: '-10% 0px' }}
-          transition={{ duration: 1.2, ease: EASE }}
+          transition={{ duration: 1, ease: EASE }}
         >
-        <Tilt max={5} className="rounded-2xl">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-2xl ring-1 ring-white/10">
-            <div className="absolute inset-0 bg-[radial-gradient(80%_60%_at_50%_30%,#5a0b1b,#14060a_60%,#07070a)]" />
-            <div className="absolute inset-0 opacity-50 [background-image:repeating-linear-gradient(90deg,rgba(255,255,255,0.03)_0px,rgba(255,255,255,0.03)_1px,transparent_1px,transparent_28px)]" />
-            <img
-              src="/assets/portrait-720.webp"
-              srcSet={profile.portrait.srcSet}
-              sizes="(max-width: 1024px) 90vw, 40vw"
-              alt={profile.portrait.alt}
-              loading="lazy"
-              className="absolute bottom-0 left-1/2 h-[92%] w-auto max-w-none -translate-x-1/2 object-contain object-bottom"
-            />
-            <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/90 to-transparent" />
-            <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between">
-              <div>
-                <p className="text-[10px] font-bold tracking-[0.3em] text-crimson-2">STARRING</p>
-                <p className="font-display text-3xl leading-none text-bone">{profile.displayName}</p>
+          <Tilt max={5} className="rounded-2xl">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-ink-2 ring-1 ring-white/10">
+              <img
+                src={profile.portrait.src}
+                srcSet={profile.portrait.srcSet}
+                sizes="(max-width: 1024px) 90vw, 40vw"
+                alt={profile.portrait.alt}
+                loading="lazy"
+                className="h-full w-full object-cover object-top contrast-[1.06]"
+              />
+              <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/95 via-black/45 to-transparent" />
+              <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between">
+                <div>
+                  <p className="text-[10px] font-bold tracking-[0.3em] text-crimson-2">STARRING</p>
+                  <p className="font-display text-3xl leading-none text-bone">{profile.displayName}</p>
+                </div>
+                <span className="rounded border border-white/30 px-1.5 text-[10px] font-bold text-bone">S01–S04</span>
               </div>
-              <span className="rounded border border-white/30 px-1.5 text-[10px] font-bold text-bone">S01–S05</span>
             </div>
-          </div>
-        </Tilt>
+          </Tilt>
         </motion.div>
 
         <div>
           <motion.p
-            className="font-serif text-[clamp(1.6rem,3.2vw,2.6rem)] italic leading-[1.15] text-bone"
+            className="font-serif text-[clamp(1.5rem,3vw,2.35rem)] italic leading-[1.2] text-bone"
             initial={{ opacity: 0, y: 24, filter: 'blur(8px)' }}
             whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
             viewport={{ once: true }}
-            transition={{ duration: 1, ease: EASE }}
+            transition={{ duration: 0.9, ease: EASE }}
           >
-            “{profile.intro}”
+            &ldquo;{profile.intro}&rdquo;
           </motion.p>
           <p className="mt-4 text-sm text-mist">— {profile.fullName}</p>
 
           <motion.dl
-            className="mt-10 grid gap-px overflow-hidden rounded-xl bg-white/10 sm:grid-cols-2"
+            className="mt-8 grid gap-px overflow-hidden rounded-xl bg-white/10 sm:grid-cols-2"
             initial="hidden"
             whileInView="show"
             viewport={{ once: true }}
@@ -72,17 +70,38 @@ export default function About() {
               >
                 <dt className="text-[10px] font-bold uppercase tracking-[0.28em] text-smoke">{f.k}</dt>
                 <dd className="mt-2 text-base font-semibold text-bone">{f.v}</dd>
-                <dd className="mt-0.5 text-xs text-mist">{f.s}</dd>
+                <dd className="mt-0.5 text-xs leading-relaxed text-mist">{f.s}</dd>
               </motion.div>
             ))}
           </motion.dl>
 
-          <div className="mt-8">
-            <p className="mb-3 text-[10px] font-bold uppercase tracking-[0.28em] text-smoke">Interests</p>
+          {/* Internship campus snapshot */}
+          <motion.figure
+            className="mt-6 flex flex-col gap-4 overflow-hidden rounded-xl bg-ink-2 p-3 ring-1 ring-white/10 sm:flex-row sm:items-center"
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7, ease: EASE }}
+          >
+            <img
+              src={profile.campusPhoto.src}
+              alt={profile.campusPhoto.alt}
+              loading="lazy"
+              className="h-36 w-full shrink-0 rounded-lg object-cover object-center sm:h-24 sm:w-32"
+            />
+            <figcaption className="px-1 pb-1 sm:px-0 sm:pb-0">
+              <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-crimson-2">On Campus</p>
+              <p className="mt-1 text-sm font-medium text-bone">{profile.campusPhoto.caption}</p>
+              <p className="mt-0.5 text-xs text-mist">Applied ML workflow from data preparation and SMOTE balancing to Streamlit deployment.</p>
+            </figcaption>
+          </motion.figure>
+
+          <div className="mt-7">
+            <p className="mb-3 text-[10px] font-bold uppercase tracking-[0.28em] text-smoke">Focus Areas</p>
             <div className="flex flex-wrap gap-2">
-              {profile.interests.map((i) => (
-                <span key={i} className="glass rounded-full px-3 py-1.5 text-xs font-medium text-bone">
-                  {i}
+              {profile.interests.map((interest) => (
+                <span key={interest} className="glass rounded-full px-3 py-1.5 text-xs font-medium text-bone">
+                  {interest}
                 </span>
               ))}
             </div>

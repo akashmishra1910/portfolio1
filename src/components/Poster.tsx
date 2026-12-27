@@ -2,8 +2,7 @@ import type { ReactNode } from 'react';
 import type { Palette, Project } from '../data/portfolio';
 
 /**
- * Generated "key art" for thumbnails — layered gradients, light falloff and a motif.
- * No stock imagery: every card is art-directed from its palette.
+ * Generated backdrop art for cards and posters using each item's palette.
  */
 export function PosterBackdrop({ palette, children, className = '' }: { palette: Palette; children?: ReactNode; className?: string }) {
   return (
@@ -27,65 +26,86 @@ export function PosterBackdrop({ palette, children, className = '' }: { palette:
   );
 }
 
-/** Motif illustrations for each Original, built from the project's own architecture. */
+/**
+ * Artwork for each project card: renders the real screenshot when provided,
+ * otherwise falls back to a clean vector motif matched to the project.
+ */
 export function ProjectArt({ project, className = '' }: { project: Project; className?: string }) {
-  const a = project.palette.accent;
+  if (project.image) {
+    return (
+      <div className={`absolute inset-0 overflow-hidden ${className}`}>
+        <img src={project.image} alt={`${project.title} preview`} className="h-full w-full object-cover object-center" />
+        <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-black/15" />
+      </div>
+    );
+  }
+
+  const accent = project.palette.accent;
   return (
     <PosterBackdrop palette={project.palette} className={className}>
       <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full" aria-hidden>
         <defs>
           <radialGradient id={`g-${project.id}`} cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor={a} stopOpacity="0.55" />
-            <stop offset="100%" stopColor={a} stopOpacity="0" />
+            <stop offset="0%" stopColor={accent} stopOpacity="0.5" />
+            <stop offset="100%" stopColor={accent} stopOpacity="0" />
           </radialGradient>
         </defs>
         <circle cx="290" cy="120" r="130" fill={`url(#g-${project.id})`} />
-        {project.motif === 'shield' && (
-          <g transform="translate(232 40)" fill="none" stroke={a} strokeOpacity="0.85">
-            <path d="M58 0 L116 22 V78 C116 120 90 146 58 160 C26 146 0 120 0 78 V22 Z" strokeWidth="2" />
-            <path d="M58 16 L102 33 V78 C102 111 82 132 58 144 C34 132 14 111 14 78 V33 Z" strokeWidth="1" strokeOpacity="0.4" />
-            {[0, 1, 2, 3, 4].map((i) => (
-              <line key={i} x1="30" x2={i % 2 ? 72 : 86} y1={56 + i * 14} y2={56 + i * 14} strokeWidth="3" strokeLinecap="round" strokeOpacity={0.35 + i * 0.1} />
+
+        {project.motif === 'agents' && (
+          <g transform="translate(198 44)" fill="none" stroke={accent}>
+            <line x1="36" y1="36" x2="128" y2="36" strokeWidth="2" strokeOpacity="0.45" />
+            <line x1="36" y1="36" x2="36" y2="128" strokeWidth="2" strokeOpacity="0.45" />
+            <line x1="128" y1="36" x2="128" y2="128" strokeWidth="2" strokeOpacity="0.45" />
+            <line x1="36" y1="128" x2="128" y2="128" strokeWidth="2" strokeOpacity="0.45" />
+            <line x1="36" y1="36" x2="128" y2="128" strokeWidth="1.5" strokeDasharray="6 6" strokeOpacity="0.35" />
+            <line x1="128" y1="36" x2="36" y2="128" strokeWidth="1.5" strokeDasharray="6 6" strokeOpacity="0.35" />
+            {[
+              [36, 36],
+              [128, 36],
+              [36, 128],
+              [128, 128],
+            ].map(([cx, cy], i) => (
+              <g key={`${cx}-${cy}`}>
+                <circle cx={cx} cy={cy} r="22" fill={accent} fillOpacity={i === 3 ? 0.22 : 0.1} strokeWidth="2" strokeOpacity="0.85" />
+                <circle cx={cx} cy={cy} r="6" fill={accent} stroke="none" opacity="0.9" />
+              </g>
             ))}
-            <path d="M40 124 l12 12 l26 -28" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
           </g>
         )}
-        {project.motif === 'flow' && (
-          <g fill="none" stroke={a}>
-            <rect x="200" y="56" width="150" height="94" rx="12" strokeWidth="2" strokeOpacity="0.85" />
-            <rect x="214" y="72" width="28" height="20" rx="4" strokeOpacity="0.7" />
-            <line x1="214" x2="330" y1="124" y2="124" strokeWidth="3" strokeOpacity="0.4" strokeDasharray="18 8" />
-            <g transform="translate(176 196)" fontFamily="Inter" fontSize="10" fill={a} stroke="none" letterSpacing="2">
-              <circle cx="16" cy="16" r="16" fill="none" stroke={a} strokeWidth="2" />
-              <path d="M34 16 h46" stroke={a} strokeWidth="2" />
-              <circle cx="96" cy="16" r="16" fill="none" stroke={a} strokeWidth="2" strokeOpacity="0.8" />
-              <path d="M112 8 l38 -22 M112 24 l38 22" stroke={a} strokeWidth="2" strokeOpacity="0.6" />
-              <circle cx="166" cy="-18" r="10" fill={a} fillOpacity="0.8" />
-              <circle cx="166" cy="50" r="10" fill="none" stroke={a} strokeWidth="2" strokeOpacity="0.5" />
-            </g>
+
+        {project.motif === 'voice' && (
+          <g transform="translate(186 64)" fill="none" stroke={accent} strokeLinecap="round">
+            <rect x="34" y="8" width="136" height="106" rx="14" strokeWidth="2" strokeOpacity="0.5" />
+            {[0, 1, 2, 3, 4, 5, 6].map((i) => {
+              const h = [18, 38, 60, 44, 68, 34, 20][i];
+              const x = 62 + i * 13;
+              return <line key={i} x1={x} y1={61 - h / 2} x2={x} y2={61 + h / 2} strokeWidth="4" strokeOpacity={0.55 + (i % 2) * 0.35} />;
+            })}
+            <circle cx="102" cy="148" r="18" strokeWidth="2" strokeOpacity="0.45" />
+            <path d="M58 148h16M130 148h16" strokeWidth="2" strokeOpacity="0.35" />
           </g>
         )}
-        {project.motif === 'tenants' && (
-          <g fill="none" stroke={a}>
-            {[0, 1, 2].map((r) =>
-              [0, 1, 2, 3].map((c) => (
-                <rect
-                  key={`${r}-${c}`}
-                  x={196 + c * 44}
-                  y={50 + r * 44}
-                  width="34"
-                  height="34"
-                  rx="7"
-                  strokeWidth="1.6"
-                  strokeOpacity={0.25 + ((r + c) % 3) * 0.25}
-                  fill={(r + c) % 4 === 0 ? a : 'none'}
-                  fillOpacity="0.25"
-                />
-              )),
-            )}
-            <path d="M188 200 h190" strokeWidth="2" strokeOpacity="0.7" />
-            <path d="M188 214 h190" strokeWidth="1" strokeOpacity="0.35" />
-            <path d="M188 228 h190" strokeWidth="1" strokeOpacity="0.2" />
+
+        {project.motif === 'metrics' && (
+          <g transform="translate(196 52)" fill="none" stroke={accent}>
+            <line x1="16" y1="158" x2="176" y2="158" strokeWidth="2" strokeOpacity="0.45" />
+            {[46, 78, 114, 92, 138].map((h, i) => (
+              <rect
+                key={i}
+                x={26 + i * 29}
+                y={158 - h}
+                width="19"
+                height={h}
+                rx="4"
+                fill={accent}
+                fillOpacity={i === 4 ? 0.36 : 0.14}
+                strokeWidth="1.8"
+                strokeOpacity={i === 4 ? 0.95 : 0.55}
+              />
+            ))}
+            <polyline points="35,108 64,86 93,56 122,74 151,28" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" strokeOpacity="0.9" />
+            <circle cx="151" cy="28" r="5" fill={accent} stroke="none" />
           </g>
         )}
       </svg>
@@ -93,12 +113,12 @@ export function ProjectArt({ project, className = '' }: { project: Project; clas
   );
 }
 
-/** Small fictional platform mark used in the nav and on cards. */
+/** Small platform wordmark used in the navbar, hero, and footer. */
 export function SeriesMark({ className = '' }: { className?: string }) {
   return (
     <span className={`inline-flex items-center gap-1.5 ${className}`}>
-      <svg viewBox="0 0 24 32" className="h-[1.1em] w-auto" aria-hidden>
-        <path d="M18 6c-1.8-1.8-4-2.6-6.5-2.6C7.6 3.4 5 5.6 5 9c0 7.6 14 4.6 14 11.6 0 3-2.8 5-6.4 5-3 0-5.4-1.2-7.2-3" fill="none" stroke="#e5132b" strokeWidth="4" strokeLinecap="round" />
+      <svg viewBox="0 0 28 32" className="h-[1.05em] w-auto" aria-hidden>
+        <path d="M5 27 14 5l9 22M8.8 19.5h10.4" fill="none" stroke="#e5132b" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
       <span className="font-sans text-[0.62em] font-bold tracking-[0.36em] text-mist">SERIES</span>
     </span>

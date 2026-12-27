@@ -37,16 +37,16 @@ export default function Hero({ onPlay, onResume, profileId }: { onPlay: () => vo
   const glowX = useTransform(px, [-1, 1], ['-6%', '6%']);
 
   const meta = [
-    education[0].period.split(' – ')[0].split(' ')[1] + ' – Present',
+    education[0].period,
     'B.Tech AI & ML',
     `${projects.length} Originals`,
-    `${certifications.length} Certifications`,
+    `${certifications.length} Credentials`,
   ];
 
   const floating = [
-    { text: education[0].score, sub: 'B.Tech AI & ML', pos: 'left-[2%] top-[30%]', depth: 1 },
-    { text: `${achievements[0].title}`, sub: achievements[0].org, pos: 'right-[0%] top-[18%]', depth: -1 },
-    { text: 'Java · React · Node.js', sub: 'Primary stack', pos: 'right-[4%] bottom-[24%]', depth: 0.6 },
+    { text: education[0].score, sub: 'UCER Prayagraj', pos: 'left-[-12%] top-[16%]', depth: 1 },
+    { text: achievements[0].title, sub: 'IEEE UPCON 2026', pos: 'right-[-12%] top-[10%]', depth: -1 },
+    { text: 'Next.js · Python · AI', sub: 'Core stack', pos: 'right-[-8%] bottom-[12%]', depth: 0.6 },
   ];
 
   return (
@@ -74,28 +74,30 @@ export default function Hero({ onPlay, onResume, profileId }: { onPlay: () => vo
 
       {/* portrait */}
       <motion.div
-        className="absolute inset-x-0 top-12 z-[2] flex h-[64svh] items-end justify-center sm:h-[70svh] lg:bottom-0 lg:left-auto lg:right-[3vw] lg:top-20 lg:h-auto lg:w-[54vw] xl:right-[6vw] xl:w-[48vw]"
+        className="absolute inset-x-0 top-16 z-[2] flex h-[54svh] items-center justify-center px-6 sm:h-[60svh] lg:inset-x-auto lg:bottom-0 lg:right-[6vw] lg:top-12 lg:h-auto lg:w-[40vw] lg:px-0 xl:right-[8vw] xl:w-[36vw]"
         style={{ y: imgY, scale: imgScale, opacity: fade }}
       >
         <motion.div
-          className="relative h-full w-full lg:h-[86vh]"
+          className="relative aspect-[3/4] h-full max-h-[78vh] w-auto"
           style={{ rotateY: imgRotY, rotateX: imgRotX, x: imgShiftX, transformPerspective: 1200 }}
-          initial={{ clipPath: 'inset(100% -30% -10% -30%)', opacity: 0 }}
-          animate={{ clipPath: 'inset(-30% -30% -10% -30%)', opacity: 1 }}
-          transition={{ duration: 1.6, ease: EASE, delay: 0.1 }}
+          initial={{ clipPath: 'inset(100% -20% -10% -20%)', opacity: 0 }}
+          animate={{ clipPath: 'inset(-20% -20% -10% -20%)', opacity: 1 }}
+          transition={{ duration: 1.5, ease: EASE, delay: 0.1 }}
         >
-          {/* rim light ring */}
-          <div aria-hidden className="absolute bottom-[8%] left-1/2 h-[78%] w-[78%] -translate-x-1/2 rounded-full border border-crimson-2/20 shadow-[0_0_120px_rgba(229,19,43,0.35),inset_0_0_80px_rgba(229,19,43,0.18)]" />
-          <img
-            src={profile.portrait.src}
-            srcSet={profile.portrait.srcSet}
-            sizes="(max-width: 1024px) 100vw, 54vw"
-            alt={profile.portrait.alt}
-
-            className="absolute bottom-0 left-1/2 h-full w-auto max-w-none -translate-x-1/2 object-contain object-bottom drop-shadow-[0_30px_60px_rgba(0,0,0,0.6)] [mask-image:linear-gradient(to_bottom,black_62%,transparent_97%)]"
-          />
-          {/* crimson rim light on the image edge */}
-          <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_50%_at_80%_30%,rgba(255,61,90,0.16),transparent_70%)] mix-blend-screen" />
+          {/* rim light glow behind the editorial portrait */}
+          <div aria-hidden className="absolute -inset-6 rounded-[2.2rem] bg-[radial-gradient(60%_60%_at_50%_35%,rgba(229,19,43,0.3),transparent_72%)] blur-2xl" />
+          <div className="relative h-full w-full overflow-hidden rounded-[2rem] bg-ink-2 ring-1 ring-white/15 shadow-[0_40px_90px_-20px_rgba(0,0,0,0.85)]">
+            <img
+              src={profile.portrait.src}
+              srcSet={profile.portrait.srcSet}
+              sizes="(max-width: 1024px) 76vw, 38vw"
+              alt={profile.portrait.alt}
+              className="h-full w-full object-cover object-top contrast-[1.06]"
+            />
+            <div aria-hidden className="absolute inset-0 bg-[radial-gradient(90%_75%_at_50%_28%,transparent_45%,rgba(7,7,10,0.58)_100%)]" />
+            <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,transparent_62%,rgba(7,7,10,0.82)_100%)]" />
+            <div aria-hidden className="absolute inset-0 bg-[radial-gradient(60%_50%_at_80%_20%,rgba(255,61,90,0.18),transparent_70%)] mix-blend-screen" />
+          </div>
 
           {/* floating UI chips */}
           {floating.map((f, i) => (
@@ -194,7 +196,7 @@ function FloatChip({ text, sub, pos, depth, index, mx, my }: { text: string; sub
   const y = useTransform(my, (n: number) => n * depth);
   return (
     <motion.div
-      className={`glass absolute hidden rounded-xl px-4 py-2.5 md:block ${pos}`}
+      className={`absolute hidden rounded-xl border border-white/15 bg-ink/85 px-4 py-2.5 shadow-[0_18px_40px_rgba(0,0,0,0.65)] backdrop-blur-md md:block ${pos}`}
       style={{ x, y }}
       initial={{ opacity: 0, filter: 'blur(6px)' }}
       animate={{ opacity: 1, filter: 'blur(0px)' }}
